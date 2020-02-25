@@ -21,12 +21,12 @@
 当前 sdk 以 aar 形式提供, 需要将 aar 文件放到 project/libs 目录下
 
 **3. 添加第三方依赖**
-SDK中的第三方依赖库的配置整理到**shareit_sdk.gradle**中，将这个文件放在主module的根目录下，并在build.gradle中引入依赖，具体如下：
+SDK中的第三方依赖库的配置整理到**shareit_sdk.gradle**中<br/>
+将这个文件放在主module的根目录下，并在build.gradle中引入依赖，具体如下：
 
 ```
- // must be applied after your artifact generating plugin (eg. java / com.android.library/ com.android.application)
-   apply from: "shareit_sdk.gradle"
-
+// must be applied after your artifact generating plugin (eg. java / com.android.library/ com.android.application)
+apply from: "shareit_sdk.gradle"
 ```
 
 **4. 添加默认广告配置文件（有利于提高收入）**<br/>
