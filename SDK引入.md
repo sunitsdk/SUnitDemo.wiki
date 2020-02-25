@@ -1,18 +1,18 @@
-* [[1 接入准备]]
-* [[2 SDK引入]]
-* [[3 插屏广告]]
-* [[4 激励视频广告]]
-* [[5 插屏广告和激励视频广告最佳实践]]
-* [[6 横幅广告]]
-* [[7 广告数据上报]]
-* [[8 注意事项]]
+* [[接入准备]]
+* [[SDK引入]]
+* [[插屏广告]]
+* [[激励视频广告]]
+* [[插屏广告和激励视频广告最佳实践]]
+* [[横幅广告]]
+* [[广告数据上报]]
+* [[注意事项]]
 
-### 2.1 SdkVersion说明
+### 1 SdkVersion说明
 
 •	minSdkVersion 16 or later
 •	compileSdkVersion 26 or later
 
-### 2.2 引入SDK
+### 2 引入SDK
 
 **1. 在project的build.gradle文件中添加下面代码**
 > ***SHAREit start 和 SHAREit end包裹的代码***
@@ -32,7 +32,7 @@ SDK中的第三方依赖库的配置整理到**shareit_sdk.gradle**中，将这�
 **4. 添加默认广告配置文件（有利于提高收入）**<br/>
 将上文2.1接入准备中获取的default_layer文件拷贝到目标工程assets对应的目录下
 
-### 2.3 配置AndroidManifest.xml
+### 3 配置AndroidManifest.xml
 
 将步骤2中申请的“广告AppId”替换如下示例中 "YOUR_APP_ID"
 
@@ -47,7 +47,7 @@ SDK中的第三方依赖库的配置整理到**shareit_sdk.gradle**中，将这�
 
 > ***YOUR_APP_ID 是必要参数,如未配置,测试模式下, 将抛出 Crash 提示;将初始化失败,无法获取广告***
 
-### 2.4 SDK初始化
+### 4 SDK初始化
 
 以下为初始化配置
 
@@ -73,13 +73,13 @@ android:name="com.sunit.mode"
 android:value="debug" />
 ```
 
-### 2.5 混淆配置
+### 5 混淆配置
 
 聚合SDK提供的aar 文件中已经包含了混淆配置, 不需要修改混淆文件.
 
 > ***如果是在Library Module引入聚合SDK，请避免该module对SDK进行二次混淆.***
 
-### 2.6 广告源的SDK Network依赖
+### 6 广告源的SDK Network依赖
 
 - 广告Admob集成
 
@@ -93,7 +93,7 @@ android:value="debug" />
 
 > ***ADMOB_APP_ID 由 SHAREit 服务对接人提供***
 
-### 2.7 Flurry数据采集依赖
+### 7 Flurry数据采集依赖
 
 - Flurry数据上报集成
 集成 Flurry，需在AndroidManifest.xml文件中配置如下内容：
@@ -106,7 +106,7 @@ android:value="debug" />
 
 >***FLURRY_API_KEY 由 SHAREit 服务对接人提供***
 
-### 2.8 SD卡STORAGE权限
+### 8 SD卡STORAGE权限
 
 1. 我们强烈建议对接App需要WRITE_EXTERNAL_STORAGE权限，并且须按如下样例复写，此权限有利于提升广告收入
 
