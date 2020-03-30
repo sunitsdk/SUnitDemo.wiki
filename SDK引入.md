@@ -15,14 +15,8 @@
 
 ### 2. 引入SDK
 
-**1. 在project的build.gradle文件中添加下面代码**
-> ***SHAREit start 和 SHAREit end包裹的代码***
-
-**2. 添加本地aar文件**
-当前 sdk 以 aar 形式提供, 需要将 aar 文件放到 project/libs 目录下
-
-**3. 添加第三方依赖**
-SDK中的第三方依赖库的配置整理到**shareit_sdk.gradle**中<br/>
+**1. 添加第三方依赖** <br/>
+SDK中的第三方依赖库的配置整理到[shareit_sdk.gradle](https://github.com/sunitsdk/SUnitDemo/tree/master/app/shareit_sdk.gradle)中 <br/>
 将这个文件放在主module的根目录下，并在build.gradle中引入依赖，具体如下：
 
 ```
@@ -30,7 +24,7 @@ SDK中的第三方依赖库的配置整理到**shareit_sdk.gradle**中<br/>
 apply from: "shareit_sdk.gradle"
 ```
 
-**4. 添加默认广告配置文件（有利于提高收入）**<br/>
+**2. 添加默认广告配置文件（有利于提高收入）**<br/>
 将上文2.1接入准备中获取的default_layer文件拷贝到目标工程assets对应的目录下
 
 ### 3. 配置AndroidManifest.xml
