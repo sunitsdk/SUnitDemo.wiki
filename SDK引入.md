@@ -10,8 +10,8 @@
 
 ### 1. SdkVersion说明
 
-•	minSdkVersion 16 or later
-•	compileSdkVersion 26 or later
+• minSdkVersion 16 or later<br/>
+• compileSdkVersion 26 or later
 
 ### 2. 引入SDK
 
