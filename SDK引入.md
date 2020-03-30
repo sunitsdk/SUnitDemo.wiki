@@ -17,7 +17,7 @@
 
 **1. 添加第三方依赖** <br/>
 SDK中的第三方依赖库的配置已整理在[shareit_sdk.gradle](https://github.com/sunitsdk/SUnitDemo/tree/master/app/shareit_sdk.gradle)中 <br/>
-将**shareit_sdk.gradle**放在主module的根目录下，并在build.gradle中引入依赖，具体如下：
+下载**shareit_sdk.gradle**文件，放到主module的根目录下，并在build.gradle中引入依赖，具体如下：
 
 ```
 // must be applied after your artifact generating plugin (eg. java / com.android.library/ com.android.application)
