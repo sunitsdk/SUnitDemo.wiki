@@ -16,7 +16,7 @@
 ### 2. 引入SDK
 
 **1. 添加第三方依赖** <br/>
-SDK中的第三方依赖库的配置整理到[shareit_sdk.gradle](https://github.com/sunitsdk/SUnitDemo/tree/master/app/shareit_sdk.gradle)中 <br/>
+SDK中的第三方依赖库的配置已整理在[shareit_sdk.gradle](https://github.com/sunitsdk/SUnitDemo/tree/master/app/shareit_sdk.gradle)中 <br/>
 将这个文件放在主module的根目录下，并在build.gradle中引入依赖，具体如下：
 
 ```
