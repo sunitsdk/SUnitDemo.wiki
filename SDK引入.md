@@ -25,11 +25,11 @@ apply from: "shareit_sdk.gradle"
 ```
 
 **2. 添加默认广告配置文件（有利于提高收入）**<br/>
-将上文2.1接入准备中获取的default_layer文件拷贝到目标工程assets对应的目录下
+将[[接入准备]]中获取的default_layer文件拷贝到目标工程assets对应的目录下
 
 ### 3. 配置AndroidManifest.xml
 
-将步骤2中申请的“广告AppId”替换如下示例中 "YOUR_APP_ID"
+将申请的“广告AppId”替换如下示例中 "YOUR_APP_ID"
 
 ```
 <manifest>
@@ -70,7 +70,7 @@ android:value="debug" />
 
 ### 5. 混淆配置
 
-聚合SDK提供的aar 文件中已经包含了混淆配置, 不需要修改混淆文件.
+聚合SDK提供中已经包含了混淆配置, 不需要修改混淆文件.
 
 > ***如果是在Library Module引入聚合SDK，请避免该module对SDK进行二次混淆.***
 
