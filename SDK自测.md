@@ -54,7 +54,7 @@ if (shareitSDK.isInterstitialAdReady(unitId,"home")){
     shareitSDK.loadInterstitialAd(unitId);
 }
 ```
-2.激励视频广告：是否按照文档中最佳实践方式调用，详见文档[[插屏广告和激励视频广告最佳实践]]
+2.激励视频广告：是否按照文档中最佳实践方式调用，详见文档[[插屏广告和激励视频广告最佳实践]]<br/>
 **原生**游戏接入示例:(showAd前一定要调用isAdReady)
 ```
 if (RewardedAd.isAdReady(unitId,"home","portal1")){
