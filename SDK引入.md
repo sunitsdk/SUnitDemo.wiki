@@ -128,7 +128,7 @@ android:value="debug" />
 
 ### 9. 适配 Android 10（API级别29）
 
-1. 如果以 Android 10 或更高版本为目标平台，即 android:targetSdkVersion="29"，请在应用的清单文件中将 requestLegacyExternalStorage 的值设为 true：
+如果以 Android 10 或更高版本为目标平台，即 android:targetSdkVersion="29"，请在应用的清单文件中将 requestLegacyExternalStorage 的值设为 true：
 
 ```
   <manifest ... >
