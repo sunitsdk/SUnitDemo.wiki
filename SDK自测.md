@@ -87,16 +87,3 @@ shareitSDK.loadRewardedAd(unitId);
   d. (特殊场景)如果业务需要循环调用isAdReady方法检测广告缓存,用来切换按钮或图标状态，scene规定为“loop”,subPortal不用传
 
 ## 7 整理所有广告位场景Exl表格给SHAREit运营同学
-
-示例：
-
-| 广告场景                 | 场景（scene）                          | 入口（subPortal） |
-| ------------------------ | -------------------------------------- | :---------------- |
-| **插屏**                 | 根据自己的游戏场景自行定义         |                   |
-| 关卡结束插屏广告         | itl_game_level_end                     |                   |
-| 关卡开始插屏广告         | itl_game_level_start                   |                   |
-| 重新回到游戏界面插屏广告 | itl_game_regain_focus                  |                   |
-| ...                      | ...                                    |                   |
-| **激励视频**             | 根据自己的游戏场景自行定义 |                   |
-| 游戏死亡复活激励视频广告 | gameover                               | resurgence        |
-| ...                      | ...                                    |                   |
