@@ -107,8 +107,7 @@ android:value="debug" />
 
 ```
 <uses-permission      
-    android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-    tools:replace="android:maxSdkVersion"/>
+    android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 ```
 
 
