@@ -112,10 +112,21 @@ android:value="debug" />
 ```
 
 
-2. 在打开app时主动调用申请SD卡权限逻辑,代码实例如下(方法内含有Id初始化相关策略，即使接入方自己申请了权限也需要调用此方法)
-
+2. 在打开app时主动调用申请SD卡权限逻辑,代码实例如下(方法内含有Id初始化相关策略，即使接入方自己申请了权限也需要调用此方法)<br/>
 ```
    SHAREitAggregation.requestStoragePermissions();
+```
+
+如果接入SDK版本小于1.5.1.0版本可以使用如下方法
+```
+   if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE)
+           != PackageManager.PERMISSION_GRANTED || ContextCompat.checkSelfPermission(this,
+                Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+       // Permission is not granted
+       ActivityCompat.requestPermissions(this,
+               new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE},
+               0);
+   }
 ```
 
 ### 9. 适配 Android 10（API级别29）
