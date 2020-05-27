@@ -1,4 +1,4 @@
-## 1 Overview
+## Overview
 
 This document describes the service content of the SUnit Aggregation SDK and the technical integration method.
 
@@ -13,8 +13,8 @@ The SUnit SDK is a package of commercial solutions provided by SHAREit to game p
 -	**Online payment**
    Online payment is available among India, Indonesia, the Philippines, and other countries. Payment methods include e-wallets, debit cards, credit cards, online banking, telephone payment, and offline outlets. 
 
-## 2 Preparation
-### 2.1 Get the necessary setup info
+## Preparation
+### 1 Get the necessary setup info
 
 Our game parnters are able to get the key info below from  SHAREit AM
 
@@ -28,21 +28,29 @@ Our game parnters are able to get the key info below from  SHAREit AM
 
 > AppID is still required if the ad is not used
 
-### 2.2 Get SDK Package
+### 2 Prepare the Excel spreadsheet of the placements scene or inventory  to SHAREit AM (in case of monitoring the performance data of each scene of the game and QA testing)
+The **scene** and **subPortal** in the table will be used in Interstitial and Rewarded Ad<br/>The **scenes** need to be included in  Interstitial Ad<br/>Used interface：isInterstitialAdReady()
 
-SUnit SDK package will be provided by SHAREit, the latest verison is 1.2.0
-```
-// @See shareit_sdk.gradle
-implementation "com.sunit:aggregation-android:VERSION_SUNIT"
-```
-## 3 SDK calling method
-### 3.1 SdkVersion Intro
+The **scene** and **subPortal** in the table will be used in Rewarded Ad<br/>Used interface：isRewardedAdReady /showRewardedBadgeView()
+The Ad space scene Sample：（scene and subPortal is the real scene in the game）
+| AD type          | scene                 | subPortal  | Ad scenes description                             |
+| ---------------- | :-------------------- | ---------- | ------------------------------------------------- |
+| **Interstitial** | itl_game_level_end    |            | Interstitial ad pops up at the end of the level   |
+|                  | itl_game_level_start  |            | Interstitial ad pops up at the start of the level |
+|                  | itl_game_regain_focus |            | Back to the game                                  |
+|                  | ...                   |            |                                                   |
+| **RewardedAd**   | gameover              | resurgence | relive afer watching  the ad                      |
+|                  | ...                   |            |                                                   |
+
+## SDK calling method
+### 1 SdkVersion Intro
+
 •	minSdkVersion 16 or later<br/>
 •	compileSdkVersion 26 or later
 
-### 3.2 Import SDK
+### 2 Import SDK
 
-**1. Add shareit_sdk.gradle into the root directory of the main module and introduce dependencies in build.gradle: the wrapped code between SHAREit start and SHAREit end**
+**1. Add [shareit_sdk.gradle](https://github.com/sunitsdk/SUnitDemo/blob/8c0068eb2b/app/shareit_sdk.gradle) into the root directory of the main module and introduce dependencies in build.gradle: the wrapped code between SHAREit start and SHAREit end**
 
 ```
  // must be applied after your artifact generating plugin (eg. java / com.android.library/ com.android.application)
@@ -50,9 +58,10 @@ implementation "com.sunit:aggregation-android:VERSION_SUNIT"
 
 ```
 
-**4. Copy the default_layer file obtained in 2.1 to assets file**
+**2. Add default ad profile**
+Copy the default_layer[Get the necessary setup info] file to the Android **assets** file under the target project, and the path is as follows
 
-### 3.3 Configure AndroidManifest.xml
+### 3 Configure AndroidManifest.xml
 
 Replace the "Ad AppId" in 2.1 with "YOUR_APP_ID" in the example below
 
@@ -67,7 +76,7 @@ Replace the "Ad AppId" in 2.1 with "YOUR_APP_ID" in the example below
 
 > ***YOUR_APP_ID is a necessary parameter. If it is not configured, the Crash prompt will be thrown in test mode; initialization will fail and ads cannot be obtained***
 
-### 3.4 SDK Initialization
+### 4 SDK Initialization
 Steps to configure  Initialization are as followes:
 
 ```
@@ -92,13 +101,13 @@ android:name="com.sunit.adProcess"
 android:value="processName" />
 ```
 
-### 3.5 Proguard configuration
+### 5 Proguard configuration
 
 Provide proguard configuration by consumer-proguard-files, no need to modify the obfuscated file.
 
 > ***If the Aggregation SDK is introduced in the Library Module, please avoid the module's secondary confusion on the SDK.***
 
-### 3.6 Ad network SDK dependencies
+### 6 Ad network SDK dependencies
 
 -	**Admob integration**
   Steps to configure the meta-data in the Manifest file are shown below if you need to integrate Admob.   
@@ -111,7 +120,7 @@ Provide proguard configuration by consumer-proguard-files, no need to modify the
 
 >***ADMOBAPPID will be provided by the SHAREit ***
 
-### 3.7 Flurry data collection dependencies
+### 7 Flurry data collection dependencies
 
 Steps to configure the meta-data in the Manifest file are shown below if you need to integrate Flurry.  
 
@@ -123,7 +132,7 @@ Steps to configure the meta-data in the Manifest file are shown below if you nee
 
 >***FLURRY_API_KEY provided by the SHAREit service docker***
 
-### 3.8 SD card STORAGE permission
+### 8 SD card STORAGE permission
 1. We strongly recommend to add WRITE_EXTERNAL_STORAGE permission, and it must be copied as follows. (This permission is conducive to increasing advertising revenue!!!)
 
 ```
@@ -147,11 +156,24 @@ Steps to configure the meta-data in the Manifest file are shown below if you nee
    }
 ```
 
-## 4 Interface Parameter Intro
+### 9. Adapter Android P（API 29）
+If your app use the  android:targetSdkVersion="29"，Please set the value of **requestLegacyExternalStorage** to true in the AndroidManifest.xml：
 
-### 4.1 Data reporting
+```
+  <manifest ... >
+      <!-- This attribute is "false" by default on apps targeting
+           Android 10 or higher. -->
+      <application android:requestLegacyExternalStorage="true" ... >
+        ...
+      </application>
+    </manifest>
+```
 
-#### 4.1.1 Data reporting interface for “Game Level Start” 
+## Interface Parameter Intro
+
+### 1 Data reporting
+
+#### 1.1 Data reporting interface for “Game Level Start” 
 
 The game level is reported at the beginning, level indicates the current level.
 
@@ -167,7 +189,7 @@ At this time, the parameter level uses -1, such as:
 SHAREitAggregation.gameLevelStart(“-1”);
 ```
 
-#### 4.1.2 Data reporting interface for “Game level end” 
+#### 1.2 Data reporting interface for “Game level end” 
 
 Reported at the end of the game level, level indicates the current level.
 
@@ -183,7 +205,7 @@ Parameter level uses -1, such as:
 SHAREitAggregation.gameLevelEnd(“-1”);
 ```
 
-#### 4.1.3 Common data reporting interface for "onEvent" (no need to pay attention to this method if no event is reported)
+#### 1.3 Common data reporting interface for "onEvent" (no need to pay attention to this method if no event is reported)
 
 The general data reporting is reported through the interface onEvent. The interface specific parameters are as follows
 
@@ -196,53 +218,11 @@ params : report event parameters (The parameter key name must be lowercase)
 SHAREitAggregation.onEvent (context, eventId, params);
 ```
 
-### 4.2 Login
-
-#### 4.2.1 isLogin()
-
-```
-GameLoginHelper.getInstance().isLogin();
-```
-Return value:
- true: logged in
- false: not logged in
-
-#### 4.2.2 userLogin()
-
-```
-SHAREitAggregation.userLogin(context, gameSecret, new 
-    GameLoginHelper.OnLoginCompleteListener() {
-    @Override
-    public void onLoginSuccess(String userid，String username, String avatarUrl) {
-    }
-});
-```
-Parameter description：
-gameSecret： Reference: 2.1 Required account application
-SHAREitSDK.LoginListener ：Login callback class
-onLoginSuccess： Login success Will call back 
-
-#### 4.2.3 getUserId()
-
-```
-GameLoginHelper.getInstance().getUserId()
-//returns userId if successfully logged in ; otherwise returns null.
-```
-
-#### 4.2.4 Logout()
-
-```
-GameLoginHelper.getInstance().logout();
-```
-Return value：
-true：logout successful； 
-false：logout failed
-
-### 4.3 Ad requests and impression
+### 2 Ad requests and impression
 
 > ***The unitID in the following parameters corresponds to the "Unit Space ID" generated by each advertising source and can be obtained in conjunction with the SHAREit service docker***
 
-#### 4.3.1 Interstitial Ad
+#### 2.1 Interstitial Ad
 
 **1. loadAd()**
 
@@ -252,25 +232,29 @@ InterstitialAd.loadAd(String unitId);
 
 **2. isAdReady()**
 
-```
-InterstitialAd.isAdReady(String unitId, String scenePortal)
-//scenePortal: it shows how the ads scene will be displayed. String type
-```
-**scenePortal needs to be passed in for data analysis**
-
 > ***This interface must be called in the main thread***
+```
+//scene: Ad display scene
+InterstitialAd.isAdReady(String unitId, String scene)
+```
+Special scene：If target of using  **isAdReady()** repetitively is to access the cache instead of **showAd()**， the scene must use “loop” in order to avoid unneccessary data
+
+```
+InterstitialAd.isAdReady(unitId, ShareItAd.LOOP);
+```
+
+**scene needs to be passed in for data analysis**
 
 **3. showAd()**
 
+SDK will locate the existing cached object according to the unitId and impression will fail If there is no cached object（Need to be used with isInterstitialAdReady at the same time）
 ```
-//SDK will locate the existing cached object according to the unitId and impression will fail If there is no cached object
 InterstitialAd.showAd(AdWrapper adWrapper, IAdShowListener adShowListener)
 ```
-//AdShowListener specific reference: 4.3.4 Listener interface description
 > ***This interface must be called in the main thread***
 
 
-#### 4.3.2 Rewarded Ad
+#### 2.2 Rewarded Ad
 
 **1. loadAd()**
 ```
@@ -278,70 +262,121 @@ RewardedAd.loadAd(String unitId);
 ```
 
 **2. isAdReady()**
+> ***This interface must be called in the main thread***
 
 ```
-RewardedAd.isAdReady(String unitId, String scenePortal)
-//scenePortal: it shows how the ads scene will be displayed. String type
+RewardedAd.isAdReady(String unitId, String scene, String subPortal)
+```
+Special scene：If target of using  **isAdReady()** repetitively is to access the cache instead of **showAd()**， the scene must use “loop”  and the subPortal is "null" in order to avoid unneccessary data
+```
+RewardedAd.isAdReady(unitId, ShareItAd.LOOP);
 ```
 **scenePortal needs to be passed in for data analysis**
 
+**3.showAd**
 > ***This interface must be called in the main thread***
 
+There are two modles：
 
-**3. showAd()**
+- **SDK Managing the AD cache(Recommended)**（Nee use with isAdReady(使用)，and the loadAd method without **adLoadListener**）<br/>
 
 ```
-//SDK will locate the existing cached object according to the unitId and impression will fail If there is no cached object
 RewardedAd.showAd(String unitId, IAdShowListener adShowListener)
 ```
-//IAdShowListener  specific reference: 4.3.4 Listener interface Description
+Sample：
+```
+//load        
+RewardedAd.loadAd(unitId,null);
+
+//show
+if (RewardedAd.isAdReady(unitId,scene, subPortal)) {
+    RewardedAd.showAd(unitId, null);
+}
+```
+- **Managing the AD cache yourselr**（The loadAd() with adLoadListener）<br/>
+
+```
+RewardedAd.showAd(AdWrapper adWrapper, IAdShowListener adShowListener)
+```
+Sample:
+```
+RewardedAd.loadAd(unitId, new IAdLoadListener() {
+    @Override
+    public void onAdLoaded(String unitId, AdWrapper adWrapper) {
+        RewardedAd.showAd(adWrapper, null);
+    }
+
+    @Override
+    public void onAdError(String unitId, AdException adError) {
+
+    }
+});
+```
+
+**4. showRewardedBadgeView （This method call may be more frequent, please be patient to access)**
 > ***This interface must be called in the main thread***
 
-
-**4. Incentive video guide popup display (please go through the details below and decide whether you need to use or not)**
-
-// Use this method If app support guided popup in rewarded video and  keep on calling isRewardedAdReady
-//It aims to show the ratio between the rewarded ad entrance and ad show and click
-
 ```
-RewardedAd.showRewardedBadgeView(scenePortal);
-//scenePortal is the scene to be displayed by the advertisement , which can be understood as : which scene is displayed for this cache check . String type
+RewardedAd.showRewardedBadgeView(scene, String... subPortal);
 ```
-**scenePortal needs to be passed in for data analysis**
+- Method Purpose: To count the ratio of clickable ad subPortals from display to the click of the portal be helpful for funnel analysis of each rewarded video portal click performance
+- Involved scenes: all rewarded video portal-related scenes
+- Call timing: when The Rewarded button is from being invisible to visible, please reports all visible and clickable subPortal in the current scene
 
-> ***This interface must be called in the main thread***
-
-#### 4.3.3 Best tips for Interstitial Ads and Rewarded Ad Loading Logic
-
-   1. **loadAd()** will be called after game starts
-   2. **isRewardedAdReady()**should be used first if you want to call **showAd()**；the ads will be displayed if it returned “true” while it's recommended to call **loadAd()** if  it returned “false” 
-
-#### 4.3.4 Listener interface intro
-
+**Android Sample code**：Activity、Fragment or Dialog onResume()
 ```
-public interface IAdShowListener {
-    void onAdShowFailed(String unitId, AdException adException);
-
-    void onAdImpression(String unitId, String adSourceName);
-
-    void onAdClicked(String unitId, String adSourceName);
-
-    void onAdRewarded(String unitId, String adSourceName);
-
-    void onAdClosed(String unitId, String adSourceName, boolean hasRewarded);
+@Override
+protected void onResume() {
+    super.onResume();
+    if(clickable&&visible) {
+    RewardedAd.showRewardedBadgeView(ShareItAd.HOME, "portal1", "portal2");
+    }
 }
 ```
 
-#### 4.3.5 Banner Ad
+**cocos Sample code**： 
+```
+cc.game.on(cc.game.EVENT_SHOW, function () {
+   if(clickable&&visible) {
+   xx.showReWardedBadgeView(ShareItAd.HOME, "portal1", "portal2");
+   }
+});
+```
 
-**1. preloadBannerAd()**
+### 3 Best tips for Interstitial Ads and Rewarded Ad Loading Logic
+
+**SDK Managing the AD cache** Modle<br/>
+
+#### 3.1 Open the application
 
 ```
-//preloadBannerAd() can be used between initialization and showBanner, so that ads can be displayed directly during showBanner
-BannerAd.preloadBannerAd(String unitId);
+InterstitialAd.loadAd(String unitId);
+RewardedAd.loadAd(String unitId);
 ```
 
-**2. showBanner()**
+#### 3.2 Use isAdReady() when the Ad should be shown<br/>
+Interstitial Sample：
+
+```
+if (InterstitialAd.isAdReady(unitId,"home")){
+    InterstitialAd.showAd(unitId,null);
+} else {
+    InterstitialAd.loadAd(unitId);
+}
+```
+
+Rewarded Sample：
+```
+if (RewardedAd.isAdReady(unitId,"home","portal1")){
+    RewardedAd.showAd(unitId,null);
+} else {
+    RewardedAd.loadAd(unitId);
+}
+```
+
+### 4 Banner Ad
+
+**1. showBanner()**
 
 ```
 // showBanner() could enable the request and display of Banner ad and support automatic refresh.
@@ -350,32 +385,177 @@ BannerAd.showBanner(String unitId , Activity activity , int gravity);
 BannerAd.showBanner(String unitId , ViewGroup container);
 ```
 
-**3. hiddenBannerAd()**
+**2. hiddenBannerAd()**
 
 ```
 // hiddenBannerAd could hide the ads and stop auto refresh
 BannerAd.hiddenBannerAd();
 ```
 
-### 4.4 Payment module request
-Please check more details with: **https://docs.shareitpay.in**
+## Payment module request
+Please check more details with **https://docs.shareitpay.in/#/12?page_id=81&si=1&lang=en**
 
-## 5 Demo sample guide
+## Demo sample guide
+[SUnit Demo](https://github.com/sunitsdk/SUnitDemo)
 
-Please check more demo details with **AggregationDemo.zip**
-
-## 6 Note
+## Note
 
 1. For security reasons, the payment key must be stored on the server, not the client
 2. If you do not need to integrate Admob or AppLovin, please comment out the corresponding dependent libraries
-3. errorCode: 9016 means that after loading the ad once, the ad will be automatically requested. There is no need to call load. Subsequent calls to isRewardedAdReady return true, which can be displayed directly
-4. If the code below is embeded in "build.gradle" under SUnit SDK
+3. If the code below is embeded in "build.gradle" under SUnit SDK
 
 ```
 implementation fileTree(dir: 'libs', include: ['*.aar', '*.jar'])
 ```
 
-## 7 Change Log
+## Login
+
+### 1 isLogin()
+
+```
+GameLoginHelper.getInstance().isLogin();
+```
+
+Return value:
+ true: logged in
+ false: not logged in
+
+### 2 userLogin()
+
+```
+SHAREitAggregation.userLogin(context, gameSecret, new 
+    GameLoginHelper.OnLoginCompleteListener() {
+    @Override
+    public void onLoginSuccess(String userid，String username, String avatarUrl) {
+    }
+});
+```
+
+Parameter description：
+gameSecret： Reference: 2.1 Required account application
+SHAREitSDK.LoginListener ：Login callback class
+onLoginSuccess： Login success Will call back 
+
+### 3 getUserId()
+
+```
+GameLoginHelper.getInstance().getUserId()
+//returns userId if successfully logged in ; otherwise returns null.
+```
+
+### 4 Logout()
+```
+GameLoginHelper.getInstance().logout();
+```
+Return value：
+true：logout successful； 
+false：logout failed
+
+## Change Log
+
+### [Milestone Version]1.3.1.1
+2020-04-20
+1. Update to androidx
+2. Update Ads source: admob facebook mopub applovin unityAds
+3. Add admob medaitionn applovin and admob medaition unityAds
+
+Use the latest [shareit_sdk.gradle](https://github.com/sunitsdk/SUnitDemo/blob/8c0068eb2b/app/shareit_sdk.gradle) File:
+1. Change the Ads source version
+```
+    ext {
+        VERSION_SUNIT = "1.3.1.1"
+
+        VERSIOVERSION_ADCOLONY_AD="4.1.0"
+        VERSION_ADMOB_AD = "18.3.0"
+        VERSION_ADMOB_M_FB = "5.6.1.0"
+        VERSION_ADMOB_M_MOPUB = "5.10.0.0"
+        VERSION_ADMOB_M_UNITYADS = "3.4.2.0"
+        VERSION_ADMOB_M_APPLOVIN = "9.11.4.0"
+
+        VERSION_APPLOVIN_AD = "9.11.4"
+        VERSION_FACEBOOK_AD = "5.6.1"
+        VERSION_FYBER_AD = "7.3.4"
+        VERSION_IRONSOURCE_AD = "6.10.2"
+        VERSION_UNITY_ADS_AD = "3.4.2"
+        VERSION_VUNGLE_AD = "6.4.11"
+        VERSION_MOPUB_AD = "5.10.0"
+        VERSION_MOPUB_M_ADMOB = "18.3.0.3"
+        VERSION_MOPUB_M_FB = "5.6.1.0"
+
+        VERSION_PLAY_SERVICES_LOCATION = "16.0.0"
+        VERSION_GSON = "2.8.1"
+        VERSION_OKHTTP3 = "3.10.0"
+        VERSION_FLURRY = "12.1.0"
+    }
+```
+
+2. Add admob mediation adapter
+```
+    implementation "com.google.ads.mediation:facebook:$VERSION_ADMOB_M_FB"
+    implementation("com.google.ads.mediation:mopub:$VERSION_ADMOB_M_MOPUB") {
+        exclude group: 'com.mopub'
+    }
+    implementation "com.google.ads.mediation:unity:$VERSION_ADMOB_M_UNITYADS"
+    implementation "com.google.ads.mediation:applovin:$VERSION_ADMOB_M_APPLOVIN"
+    implementation "com.mopub.mediation:admob:$VERSION_MOPUB_M_ADMOB"
+    implementation "com.mopub.mediation:facebookaudiencenetwork:$VERSION_MOPUB_M_FB"
+```
+
+
+### 1.2.6.0
+
+2020-03-29
+
+1. Fix bugs of reporting
+
+### 1.2.5
+
+2020-03-20
+No special steps are required to upgrade to 1.2.4
+
+### 1.2.4
+2020-03-11
+1. Update pay module, fix bugs
+2. Fix Applovin Banner request API
+3. Optimize Banner ad logic
+4. Add floating ball function
+
+### 1.2.3.6
+
+2020-03-03
+
+No special steps are required to upgrade to 1.2.2
+
+### 1.2.2
+
+2020-02-17
+
+1. Optimize consumer proguard file
+
+### 1.2.1.2
+2020-02-14
+
+1. No special steps are required to upgrade to 1.2.0.4
+
+### 1.2.0.4
+
+2020-02-12
+1. Unified SDK version number
+
+### 1.2.0
+
+2020-02-11
+
+1. SDK use maven
+2. Fix bugs
+
+### 1.1.2.3
+
+2020-01-19
+
+1. Optimize isInterstitialAdReady() of Interstitial
+2. Optimize isRewardedAdReady() of Rewarded
+3. Optimize showRewardedBadgeView()
 
 ### 1.1.1.3
 
