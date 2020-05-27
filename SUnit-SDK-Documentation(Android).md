@@ -533,6 +533,7 @@ No special steps are required to upgrade to 1.2.2
 1. Optimize consumer proguard file
 
 ### 1.2.1.2
+
 2020-02-14
 
 1. No special steps are required to upgrade to 1.2.0.4
