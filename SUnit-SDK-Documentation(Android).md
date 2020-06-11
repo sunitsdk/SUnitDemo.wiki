@@ -536,7 +536,7 @@ Use the latest [shareit_sdk.gradle](https://github.com/sunitsdk/SUnitDemo/blob/8
 ### 1.2.5
 
 2020-03-20
-No special steps are required to upgrade to 1.2.4
+No special steps are required to upgrade to 1.2.5
 
 ### 1.2.4
 2020-03-11
@@ -549,7 +549,7 @@ No special steps are required to upgrade to 1.2.4
 
 2020-03-03
 
-No special steps are required to upgrade to 1.2.2
+No special steps are required to upgrade to 1.2.3.6
 
 ### 1.2.2
 
@@ -561,7 +561,7 @@ No special steps are required to upgrade to 1.2.2
 
 2020-02-14
 
-1. No special steps are required to upgrade to 1.2.0.4
+1. No special steps are required to upgrade to 1.2.1.2
 
 ### 1.2.0.4
 
@@ -587,7 +587,7 @@ No special steps are required to upgrade to 1.2.2
 
 2020-02-11
 
-No special steps are required to upgrade to 1.1.1.1.
+No special steps are required to upgrade to 1.1.1.3.
 
 ### 1.1.1.1
 
