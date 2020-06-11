@@ -142,9 +142,12 @@ Steps to configure the meta-data in the Manifest file are shown below if you nee
     tools:replace="android:maxSdkVersion"/>
 ```
 
+2. You should request sd card permission during the first Activity#onCreate (The method contains id initialization function, you must use it)<br/>
+```
+   SHAREitAggregation.requestStoragePermissions();
+```
 
-2. The way to apply the permission mentioned above is as follows:
-
+Before version 1.5.1.0, you can use the following method
 ```
    if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE)
            != PackageManager.PERMISSION_GRANTED || ContextCompat.checkSelfPermission(this,
@@ -157,7 +160,8 @@ Steps to configure the meta-data in the Manifest file are shown below if you nee
 ```
 
 ### 9. Adapter Android P（API 29）
-If your app use the  android:targetSdkVersion="29"，Please set the value of **requestLegacyExternalStorage** to true in the AndroidManifest.xml：
+If your app use the  android:targetSdkVersion="29"，Please set the value of 
+**requestLegacyExternalStorage** to true in the AndroidManifest.xml：
 
 ```
   <manifest ... >
@@ -168,6 +172,20 @@ If your app use the  android:targetSdkVersion="29"，Please set the value of **r
       </application>
     </manifest>
 ```
+
+### 10. New in 1.5.1.0 and later versions（Not adding will cause installation package conflicts）
+Add account_type, content_authority **under applicationId** in build.gradle<br/>
+```
+    defaultConfig {
+        applicationId  “com.xx.xx”
+        //SHAREit begin
+        resValue "string", "account_type", "${applicationId}.type"
+        resValue "string","content_authority","${applicationId}.provider"
+        multiDexEnabled true
+        //SHAREit end
+    }
+```
+
 
 ## Interface Parameter Intro
 
