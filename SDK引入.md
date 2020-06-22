@@ -108,8 +108,9 @@ android:value="debug" />
 1. 我们强烈建议对接App需要WRITE_EXTERNAL_STORAGE权限，并且须按如下样例复写，此权限有利于提升广告收入
 
 ```
-<uses-permission      
-    android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+<uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        tools:remove="android:maxSdkVersion" />
 ```
 
 
