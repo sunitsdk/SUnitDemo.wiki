@@ -156,3 +156,24 @@ defaultConfig {
     resValue "string", "content_authority", "${applicationId}.provider" 
 }
 ```
+
+### 11. 增加 multidexKeep 配置
+> 解决bug: java.lang.NoClassDefFoundError com.ushareit.aggregationsdk.InitializeProvider
+
+a. 在 app 层级创建一个名为 multidex-config.pro 的文件, 文件内容如下
+```
+-keep public class * extends android.content.ContentProvider
+
+```
+b. 在 app 层级的build.gradle文件中如下声明, [参考](https://developer.android.com/studio/build/multidex#multidexkeepfile-property)
+
+```
+android {
+    buildTypes {
+        release {
+            multiDexKeepProguard file('multidex-config.pro')
+            ...
+        }
+    }
+}
+```
