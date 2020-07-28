@@ -76,16 +76,24 @@ shareitSDK.loadRewardedAd(unitId);
 ```
 ## 6 数据上报检查
 1.是否上报game_level_start和game_level_end事件
-  a. 在每一关开始前是否调用gameLevelStart,并传入正确的关卡（无关卡概念是否传了 “-1”）
-  b. 在每一关结束是是否调用gameLevelEnd,并传入正确的关卡（无关卡概念是否传了 “-1”）
+
+  a. 在每一关开始前是否调用gameLevelStart,并传入正确的关卡（无关卡概念可使用 “-1”）
+
+  b. 在每一关结束是是否调用gameLevelEnd,并传入正确的关卡（无关卡概念可使用 “-1”）
+
   c. 检查用户主动退出游戏或玩家死亡是否调用 gameLevelEnd
+
   d. 检查用户重玩本关卡时是否有调用    gameLevelStart
 
 2.激励视频入口上报自测
-检查激励视频所有广告场景入口showRewardedBadgeView字段的上报
+> 检查激励视频所有广告场景入口showRewardedBadgeView字段的上报
+
   a. 确认scene 和 subPortal 是否传入
+
   b. 确认scene 和 subPortal与户点击入口时调用isAdReady 方法中的 scene 和 subPortal一致
+
   c. 符合调用时机是否正确(进入场景或重新回到该场景,并且激励视频⼊口按钮可⻅并且可点击,调用showRewardedBadgeView方法并传入正确的scene 和 subPortal)
+
   d. (特殊场景)如果业务需要循环调用isAdReady方法检测广告缓存,用来切换按钮或图标状态，scene规定为“loop”,subPortal不用传
 
 ## 7 整理所有广告位场景Exl表格给SHAREit运营同学
