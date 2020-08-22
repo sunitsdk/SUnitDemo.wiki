@@ -1,4 +1,4 @@
-> SDK 接入了Firebase的push模块, 如需启用, 需要CP配合引入 Firebase 模块.
+SDK **2.2.0.0 版本** 支持了Firebase的push模块, 如需启用, 需要CP配合引入 Firebase 模块.
 > Push SDK 可以用来推送消息, 提升用户活跃等
 
 ### 一. 需要由运营提供 Firebase Android 配置文件 (google-services.json)
