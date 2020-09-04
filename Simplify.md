@@ -6,8 +6,12 @@
 
 ### 1.isAdReady
 
-可以简化真实的scene与subPortal
+可以简化真实的scene与subPortal为"NO"
 
+```
+RewardedAd.isAdReady(unitId, "NO", "NO");
+```
+使用2个参数方法也可以
 ```
 RewardedAd.isAdReady(unitId, "NO");
 ```
@@ -30,8 +34,12 @@ RewardedAd.isAdReady(unitId, ShareItAd.LOOP);
 
 ### 1.isRewardedAdReady
 
-可以简化真实的scene与subPortal
+可以简化真实的scene与subPortal为"NO"
 
+```
+shareitSDK.isRewardedAdReady(unitId, "NO", "NO")；
+```
+使用2个参数方法也可以
 ```
 shareitSDK.isRewardedAdReady(unitId, "NO")；
 ```
