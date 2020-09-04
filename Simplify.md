@@ -9,7 +9,7 @@
 可以简化真实的scene与subPortal
 
 ```
-RewardedAd.isAdReady(unitId, “NO”);
+RewardedAd.isAdReady(unitId, "NO");
 ```
 
 **特殊场景不变**
@@ -18,7 +18,7 @@ RewardedAd.isAdReady(unitId, “NO”);
 RewardedAd.isAdReady(unitId, ShareItAd.LOOP);
 ```
 
-### 2.激励视频showRewardedBadgeView
+### 2.showRewardedBadgeView
 
 不需要调用
 
@@ -33,7 +33,7 @@ RewardedAd.isAdReady(unitId, ShareItAd.LOOP);
 可以简化真实的scene与subPortal
 
 ```
-shareitSDK.isRewardedAdReady(unitId, “NO”)；
+shareitSDK.isRewardedAdReady(unitId, "NO")；
 ```
 
 **特殊场景不变**
