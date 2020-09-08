@@ -6,14 +6,14 @@
 
 ### 1.isAdReady
 
-可以简化真实的scene与subPortal为"NO"
+可以简化真实的scene与subPortal为"RWD"
 
 ```
-RewardedAd.isAdReady(unitId, "NO", "NO");
+RewardedAd.isAdReady(unitId, "RWD", "RWD");
 ```
 使用2个参数方法也可以
 ```
-RewardedAd.isAdReady(unitId, "NO");
+RewardedAd.isAdReady(unitId, "RWD");
 ```
 
 **特殊场景不变**
@@ -34,14 +34,14 @@ RewardedAd.isAdReady(unitId, ShareItAd.LOOP);
 
 ### 1.isRewardedAdReady
 
-可以简化真实的scene与subPortal为"NO"
+可以简化真实的scene与subPortal为"RWD"
 
 ```
-shareitSDK.isRewardedAdReady(unitId, "NO", "NO")；
+shareitSDK.isRewardedAdReady(unitId, "RWD", "RWD")；
 ```
 使用2个参数方法也可以
 ```
-shareitSDK.isRewardedAdReady(unitId, "NO")；
+shareitSDK.isRewardedAdReady(unitId, "RWD")；
 ```
 
 **特殊场景不变**
