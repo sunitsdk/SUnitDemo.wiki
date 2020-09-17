@@ -285,13 +285,23 @@ InterstitialAd.isAdReady(unitId, ShareItAd.LOOP);
 **scene needs to be passed in for data analysis**
 
 **3. showAd()**
+> ***This interface must be called in the main thread***
 
 SDK will locate the existing cached object according to the unitId and impression will fail If there is no cached object（Need to be used with isInterstitialAdReady at the same time）
 ```
 InterstitialAd.showAd(AdWrapper adWrapper, IAdShowListener adShowListener)
 ```
-> ***This interface must be called in the main thread***
+SDK will find cached ad object by unitId,and it will show fail when no cached object（use with isAdReady(unitId, scene) function)
+For example:
+```
+//load        
+InterstitialAd.loadAd(unitId);
 
+//show
+if (InterstitialAd.isAdReady(unitId, scene)) {
+    RewardedAd.showAd(unitId, null);
+}
+```
 
 #### 2.2 Rewarded Ad
 
