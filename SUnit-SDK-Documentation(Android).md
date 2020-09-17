@@ -186,16 +186,16 @@ Add account_type, content_authority **under applicationId** in build.gradle<br/>
     }
 ```
 
-### 11. add multidexKeep config
+### 11. add multidexKeep configuration
 > to solve bug: java.lang.NoClassDefFoundError com.ushareit.aggregationsdk.InitializeProvider
 
-a. create a file named multidex-config.pro under app layer, the contents of the file are as follows:
+a. create a file called multidex-config.pro at the level of app, the contents of the file are as follows:
 
 ```
 -keep public class * extends android.content.ContentProvider
 
 ```
-b. declare as follow in the file of build.gradle at the level of "app", [reference](https://developer.android.com/studio/build/multidex#multidexkeepfile-property)
+b. declare as follow in the file of build.gradle at the level of app, [reference](https://developer.android.com/studio/build/multidex#multidexkeepfile-property)
 
 ```
 android {
