@@ -289,7 +289,7 @@ InterstitialAd.isAdReady(unitId, ShareItAd.LOOP);
 
 SDK will locate the existing cached object according to the unitId and impression will fail If there is no cached object（Need to be used with isInterstitialAdReady at the same time）
 ```
-InterstitialAd.showAd(AdWrapper adWrapper, IAdShowListener adShowListener)
+InterstitialAd.showAd(String unitId, IAdShowListener adShowListener)
 ```
 SDK will find cached ad object by unitId,and it will show fail when no cached object（use with isAdReady(unitId, scene) function)
 For example:
@@ -299,7 +299,7 @@ InterstitialAd.loadAd(unitId);
 
 //show
 if (InterstitialAd.isAdReady(unitId, scene)) {
-    RewardedAd.showAd(unitId, null);
+    InterstitialAd.showAd(unitId, null);
 }
 ```
 
