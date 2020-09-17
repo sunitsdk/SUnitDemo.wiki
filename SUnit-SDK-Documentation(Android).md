@@ -49,6 +49,7 @@ The Ad space scene Sample：（scene and subPortal is the real scene in the game
 •	compileSdkVersion 26 or later
 
 ### 2 Import SDK
+> need to upgrdge androidx, for reference:[Official upgrade document](https://developer.android.com/jetpack/androidx/migrate)
 
 **1. Add [shareit_sdk.gradle](https://github.com/sunitsdk/SUnitDemo/blob/8c0068eb2b/app/shareit_sdk.gradle) into the root directory of the main module and introduce dependencies in build.gradle: the wrapped code between SHAREit start and SHAREit end**
 
@@ -138,8 +139,7 @@ Steps to configure the meta-data in the Manifest file are shown below if you nee
 ```
 <uses-permission      
     android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-    android:maxSdkVersion="28"
-    tools:replace="android:maxSdkVersion"/>
+    tools:remove="android:maxSdkVersion"/>
 ```
 
 2. You should request sd card permission during the first Activity#onCreate (The method contains id initialization function, you must use it)<br/>
