@@ -758,3 +758,91 @@ api ("com.sunit:aggregation-android:$VERSION_SUNIT") {
         exclude group: 'com.vungle'
     }
 ```
+
+## Self-test
+### 1 Check param config
+1. check if “flurry.sdk.API_KEY” is set correctly in manifest.xml
+
+2. check if “com.ushareit.ads.KEY_APP_ID” is set correctly in manifest.xml
+
+3. check if “com.google.android.gms.ads.APPLICATION_ID” is set correctly in manifest.xml
+
+4. check if “flurry.sdk.API_KEY” is set correctly in manifest.xml
+
+5. check if “com.sunit.channel” is set SHAREit in meta-data of manifest.xml
+
+6. check if you have removed "com.sunit.mode" in meta-data before build a release apk, you should remove it in release apk.
+
+### 2 check default config file默认配置文件检查
+check if default_layer exist under assets folder provided by SHAREit operator.
+
+## 3 sdk接入版本检查
+是否与SHAREit运营要求更新版本一致
+
+## 4 权限是否主动申请  
+详见文档[[SDK引入]]第8条和第9条
+
+## 5 广告调用逻辑检查
+1.插屏广告：是否按照文档中最佳实践方式调用，详见文档4.3.3 <br/>
+**原生**游戏接入示例:(showAd前一定要调用isAdReady)
+```
+if (InterstitialAd.isAdReady(unitId,"home")){
+    InterstitialAd.showAd(unitId,null);
+} else {
+    InterstitialAd.loadAd(unitId);
+}
+```
+
+**Unity**游戏接入示例:(showInterstitialAd前一定要调用isInterstitialAdReady)
+```
+if (shareitSDK.isInterstitialAdReady(unitId,"home")){
+    shareitSDK.showInterstitialAd(unitId,null);
+} else {
+    shareitSDK.loadInterstitialAd(unitId);
+}
+```
+2.激励视频广告：是否按照文档中最佳实践方式调用，详见文档[[插屏广告和激励视频广告最佳实践]]<br/>
+**原生**游戏接入示例:(showAd前一定要调用isAdReady)
+```
+if (RewardedAd.isAdReady(unitId,"home","portal1")){
+  RewardedAd.showAd(unitId,null); 
+} else {
+  RewardedAd.loadAd(unitId);
+}
+```
+
+**Unity**游戏接入示例:(showRewardedAd前一定要调用isRewardedAdReady)
+```
+if (shareitSDK.isRewardedAdReady(unitId,"home","portal1")){
+shareitSDK.showRewardedAd(unitId,null);
+} else {
+shareitSDK.loadRewardedAd(unitId);
+}
+```
+## 6 数据上报检查
+1.是否上报game_level_start和game_level_end事件
+
+  a. 在每一关开始前是否调用gameLevelStart,并传入正确的关卡（无关卡概念可使用 “-1”）
+
+  b. 在每一关结束是是否调用gameLevelEnd,并传入正确的关卡（无关卡概念可使用 “-1”）
+
+  c. 检查用户主动退出游戏或玩家死亡是否调用 gameLevelEnd
+
+  d. 检查用户重玩本关卡时是否有调用    gameLevelStart
+
+2.激励视频入口上报自测
+> 检查激励视频所有广告场景入口showRewardedBadgeView字段的上报
+
+  a. 确认scene 和 subPortal 是否传入
+
+  b. 确认scene 和 subPortal与户点击入口时调用isAdReady 方法中的 scene 和 subPortal一致
+
+  c. 符合调用时机是否正确(进入场景或重新回到该场景,并且激励视频⼊口按钮可⻅并且可点击,调用showRewardedBadgeView方法并传入正确的scene 和 subPortal)
+
+  d. (特殊场景)如果业务需要循环调用isAdReady方法检测广告缓存,用来切换按钮或图标状态，scene规定为“loop”,subPortal不用传
+
+## 7 整理所有广告位场景Exl表格给SHAREit运营同学
+详见[[接入准备]]
+
+## 8 （SDK版本大于等于1.5.1.0）检查build.gradle中applicationId下方是否增加account_type、content_authority
+详见文档[[SDK引入]]第10条
