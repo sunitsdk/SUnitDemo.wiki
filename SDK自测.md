@@ -79,7 +79,7 @@ shareitSDK.loadRewardedAd(unitId);
 
   a. 在每一关开始前是否调用gameLevelStart,并传入正确的关卡（无关卡概念可使用 “-1”）
 
-  b. 在每一关结束是是否调用gameLevelEnd,并传入正确的关卡（无关卡概念可使用 “-1”）
+  b. 在每一关结束时是否调用gameLevelEnd,并传入正确的关卡（无关卡概念可使用 “-1”）
 
   c. 检查用户主动退出游戏或玩家死亡是否调用 gameLevelEnd
 
