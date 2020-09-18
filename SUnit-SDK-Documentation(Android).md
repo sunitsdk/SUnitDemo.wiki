@@ -742,15 +742,16 @@ No special steps are required to upgrade to 1.1.0.1.
 
 ## Attentions
 
-1. If you're in China, you should open VPN to test Advertising for Ads are all foreign network in our SDK.
+1. If you're in China, you should open VPN to test Advertising as Ads are all foreign network in our SDK.
 
 2. If ad don't show with former unitId,you can try:
 Using KEY_APP_ID and corresponding unitId in our SUnitDemo to test.
 ***remember to change to former ID after test***。
 
-3. For safety reasons if integrate to payment module sdk , payment key must be stored in server and not in client.
+3. For safety reasons if integrating with payment module sdk , payment key must be stored in server and not in client.
 
-4. If you need not some ad network, you can exclude it in gradle file.
+4. If you need not someone ad network, you can exclude it in gradle file.
+
 for example: exclude vungle network
 ```
 api ("com.sunit:aggregation-android:$VERSION_SUNIT") {
