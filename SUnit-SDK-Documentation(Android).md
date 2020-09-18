@@ -847,5 +847,5 @@ shareitSDK.loadRewardedAd(unitId);
 ## 7 Organize all advertising scenes with EXL form to ShareIt operators
 See the document for details： [Reference](https://github.com/sunitsdk/SUnitDemo/wiki/SUnit-SDK-Documentation(Android)#1-get-the-necessary-setup-info)
 
-## 8 Check if you have add account_type and content_authority under "applicationId" in build.gradle file（SDK version is equal or bigger than 1.5.1.0)
-[reference](https://github.com/sunitsdk/SUnitDemo/wiki/SUnit-SDK-Documentation(Android)#10-new-in-1510-and-later-versionsnot-adding-will-cause-installation-package-conflicts)
+## 8 Check if you have add account_type and content_authority under "applicationId" in build.gradle file（in 1.5.1.0 and later versions)
+See the document for details:[reference](https://github.com/sunitsdk/SUnitDemo/wiki/SUnit-SDK-Documentation(Android)#10-new-in-1510-and-later-versionsnot-adding-will-cause-installation-package-conflicts)
