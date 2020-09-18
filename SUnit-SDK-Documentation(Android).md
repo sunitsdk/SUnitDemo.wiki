@@ -773,18 +773,18 @@ api ("com.sunit:aggregation-android:$VERSION_SUNIT") {
 
 6. check if you have removed "com.sunit.mode" in meta-data before build a release apk, you should remove it in release apk.
 
-### 2 check default config file默认配置文件检查
+### 2 check default config file
 check if default_layer exist under assets folder provided by SHAREit operator.
 
-## 3 sdk接入版本检查
-是否与SHAREit运营要求更新版本一致
+### 3 check if integrate sdk version is consistent with the updated version required by SHAREit operator
 
-## 4 权限是否主动申请  
-详见文档[[SDK引入]]第8条和第9条
+### 4 check if request permission yourself:
+See the document for details at: [articles 8 and 9](https://github.com/sunitsdk/SUnitDemo/wiki/SUnit-SDK-Documentation(Android)#8-sd-card-storage-permission)
 
-## 5 广告调用逻辑检查
-1.插屏广告：是否按照文档中最佳实践方式调用，详见文档4.3.3 <br/>
-**原生**游戏接入示例:(showAd前一定要调用isAdReady)
+### 5 check invoke advertising logic
+1.Interstitial Ad：check if invoke InterstitialAd follow the best tips
+
+See the document for details: [Reference](https://github.com/sunitsdk/SUnitDemo/wiki/SUnit-SDK-Documentation(Android)#32-use-isadready-when-the-ad-should-be-shown)
 ```
 if (InterstitialAd.isAdReady(unitId,"home")){
     InterstitialAd.showAd(unitId,null);
@@ -793,7 +793,7 @@ if (InterstitialAd.isAdReady(unitId,"home")){
 }
 ```
 
-**Unity**游戏接入示例:(showInterstitialAd前一定要调用isInterstitialAdReady)
+**Unity** environment sample :(you must invoke isInterstitialAdReady before showInterstitialAd)
 ```
 if (shareitSDK.isInterstitialAdReady(unitId,"home")){
     shareitSDK.showInterstitialAd(unitId,null);
@@ -801,8 +801,9 @@ if (shareitSDK.isInterstitialAdReady(unitId,"home")){
     shareitSDK.loadInterstitialAd(unitId);
 }
 ```
-2.激励视频广告：是否按照文档中最佳实践方式调用，详见文档[[插屏广告和激励视频广告最佳实践]]<br/>
-**原生**游戏接入示例:(showAd前一定要调用isAdReady)
+2. Rewarded Ad：check if invoke InterstitialAd follow the best tips
+
+See the document for details：[Reference](https://github.com/sunitsdk/SUnitDemo/wiki/SUnit-SDK-Documentation(Android)#32-use-isadready-when-the-ad-should-be-shown)
 ```
 if (RewardedAd.isAdReady(unitId,"home","portal1")){
   RewardedAd.showAd(unitId,null); 
@@ -811,7 +812,7 @@ if (RewardedAd.isAdReady(unitId,"home","portal1")){
 }
 ```
 
-**Unity**游戏接入示例:(showRewardedAd前一定要调用isRewardedAdReady)
+**Unity** environment sample :(you must invoke isRewardedAdReady before showRewardedAd)
 ```
 if (shareitSDK.isRewardedAdReady(unitId,"home","portal1")){
 shareitSDK.showRewardedAd(unitId,null);
@@ -819,16 +820,18 @@ shareitSDK.showRewardedAd(unitId,null);
 shareitSDK.loadRewardedAd(unitId);
 }
 ```
-## 6 数据上报检查
-1.是否上报game_level_start和game_level_end事件
 
-  a. 在每一关开始前是否调用gameLevelStart,并传入正确的关卡（无关卡概念可使用 “-1”）
+### 6 Check upload event
 
-  b. 在每一关结束是是否调用gameLevelEnd,并传入正确的关卡（无关卡概念可使用 “-1”）
+1. to be sure you have invoked game_level_start and game_level_end
 
-  c. 检查用户主动退出游戏或玩家死亡是否调用 gameLevelEnd
+  a. check if invoke gameLevelStart at the beginning of every level and pass the correct level（pass “-1” if you don't have a level concept）
 
-  d. 检查用户重玩本关卡时是否有调用    gameLevelStart
+  b. check if invoke gameLevelEnd at the end of every level and pass the correct level（pass “-1” if you don't have a level concept）
+
+  c. check if invoke gameLevelEnd when the player dies, before the level restarts and user exits current game level.
+
+  d. check if invoke gameLevelStart when user restarts current level.
 
 2.激励视频入口上报自测
 > 检查激励视频所有广告场景入口showRewardedBadgeView字段的上报
@@ -841,8 +844,8 @@ shareitSDK.loadRewardedAd(unitId);
 
   d. (特殊场景)如果业务需要循环调用isAdReady方法检测广告缓存,用来切换按钮或图标状态，scene规定为“loop”,subPortal不用传
 
-## 7 整理所有广告位场景Exl表格给SHAREit运营同学
-详见[[接入准备]]
+## 7 Organize all advertising scenes with EXL form to ShareIt operators
+See the document for details： [Reference](https://github.com/sunitsdk/SUnitDemo/wiki/SUnit-SDK-Documentation(Android)#1-get-the-necessary-setup-info)
 
-## 8 （SDK版本大于等于1.5.1.0）检查build.gradle中applicationId下方是否增加account_type、content_authority
-详见文档[[SDK引入]]第10条
+## 8 Check if you have add account_type and content_authority under "applicationId" in build.gradle file（SDK version is equal or bigger than 1.5.1.0)
+[reference](https://github.com/sunitsdk/SUnitDemo/wiki/SUnit-SDK-Documentation(Android)#10-new-in-1510-and-later-versionsnot-adding-will-cause-installation-package-conflicts)
