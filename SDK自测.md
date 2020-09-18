@@ -90,7 +90,7 @@ shareitSDK.loadRewardedAd(unitId);
 
   a. 确认scene 和 subPortal 是否传入
 
-  b. 确认scene 和 subPortal与户点击入口时调用isAdReady 方法中的 scene 和 subPortal一致
+  b. 确认scene 和 subPortal与用户点击入口时调用isAdReady 方法中的 scene 和 subPortal一致
 
   c. 符合调用时机是否正确(进入场景或重新回到该场景,并且激励视频⼊口按钮可⻅并且可点击,调用showRewardedBadgeView方法并传入正确的scene 和 subPortal)
 
