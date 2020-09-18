@@ -833,19 +833,19 @@ shareitSDK.loadRewardedAd(unitId);
 
   d. check if invoke gameLevelStart when user restarts current level.
 
-2.激励视频入口上报自测
-> 检查激励视频所有广告场景入口showRewardedBadgeView字段的上报
+2. Check rewarded ad scene upload
+> check upload for showRewardedBadgeView 
 
-  a. 确认scene 和 subPortal 是否传入
+  a. to ensure passed scene and subPortal.
 
-  b. 确认scene 和 subPortal与户点击入口时调用isAdReady 方法中的 scene 和 subPortal一致
+  b. to ensure scene and subPortal are equal with scene and subPortal when invoked isAdReady function.
 
-  c. 符合调用时机是否正确(进入场景或重新回到该场景,并且激励视频⼊口按钮可⻅并且可点击,调用showRewardedBadgeView方法并传入正确的scene 和 subPortal)
+  c. to ensure whether the call timing is correct (enter the scene or return to the scene again, and the rewarded video port button can be clicked, call showRewardedBadgeView method and pass in the correct scene and subPortal).
 
-  d. (特殊场景)如果业务需要循环调用isAdReady方法检测广告缓存,用来切换按钮或图标状态，scene规定为“loop”,subPortal不用传
+  d. (special scenario) if the business needs to call isAdReady method to detect the advertisement cache, which is used to switch the button or icon status, the scene is specified as "loop", and the subPortal does not need to pass.
 
-## 7 Organize all advertising scenes with EXL form to ShareIt operators
+### 7 Organize all advertising scenes with EXL form to ShareIt operators
 See the document for details： [Reference](https://github.com/sunitsdk/SUnitDemo/wiki/SUnit-SDK-Documentation(Android)#1-get-the-necessary-setup-info)
 
-## 8 Check if you have add account_type and content_authority under "applicationId" in build.gradle file（in 1.5.1.0 and later versions)
-See the document for details:[reference](https://github.com/sunitsdk/SUnitDemo/wiki/SUnit-SDK-Documentation(Android)#10-new-in-1510-and-later-versionsnot-adding-will-cause-installation-package-conflicts)
+### 8 Check if you have add account_type and content_authority under "applicationId" in build.gradle file（in 1.5.1.0 and later versions)
+See the document for details: [Reference](https://github.com/sunitsdk/SUnitDemo/wiki/SUnit-SDK-Documentation(Android)#10-new-in-1510-and-later-versionsnot-adding-will-cause-installation-package-conflicts)
