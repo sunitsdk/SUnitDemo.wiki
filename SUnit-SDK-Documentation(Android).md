@@ -803,7 +803,7 @@ if (shareitSDK.isInterstitialAdReady(unitId,"home")){
 ```
 2. Rewarded Ad：check if invoke InterstitialAd follow the best tips
 
-See the document for details：[Reference](https://github.com/sunitsdk/SUnitDemo/wiki/SUnit-SDK-Documentation(Android)#32-use-isadready-when-the-ad-should-be-shown)
+See the document for details: [Reference](https://github.com/sunitsdk/SUnitDemo/wiki/SUnit-SDK-Documentation(Android)#32-use-isadready-when-the-ad-should-be-shown)
 ```
 if (RewardedAd.isAdReady(unitId,"home","portal1")){
   RewardedAd.showAd(unitId,null); 
@@ -823,17 +823,17 @@ shareitSDK.loadRewardedAd(unitId);
 
 ### 6 Check upload event
 
-1. to be sure you have invoked game_level_start and game_level_end
+#### 1. to be sure you have invoked game_level_start and game_level_end
 
-  a. check if invoke gameLevelStart at the beginning of every level and pass the correct level（pass “-1” if you don't have a level concept）
+a. check if invoke gameLevelStart at the beginning of every level and pass the correct level（pass “-1” if you don't have a level concept）
 
-  b. check if invoke gameLevelEnd at the end of every level and pass the correct level（pass “-1” if you don't have a level concept）
+b. check if invoke gameLevelEnd at the end of every level and pass the correct level（pass “-1” if you don't have a level concept）
 
-  c. check if invoke gameLevelEnd when the player dies, before the level restarts and user exits current game level.
+c. check if invoke gameLevelEnd when the player dies, before the level restarts and user exits current game level.
 
-  d. check if invoke gameLevelStart when user restarts current level.
+d. check if invoke gameLevelStart when user restarts current level.
 
-2. Check rewarded ad scene upload
+#### 2. Check rewarded ad scene upload
 > check upload for showRewardedBadgeView 
 
   a. to ensure passed scene and subPortal.
