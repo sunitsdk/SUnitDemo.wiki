@@ -845,7 +845,7 @@ d. check if invoke gameLevelStart when user restarts current level.
   d. (special scenario) if the business needs to call isAdReady method to detect the advertisement cache, which is used to switch the button or icon status, the scene is specified as "loop", and the subPortal does not need to pass.
 
 ### 7 Organize all advertising scenes with EXL form to ShareIt operators
-See the document for details： [Reference](https://github.com/sunitsdk/SUnitDemo/wiki/SUnit-SDK-Documentation(Android)#1-get-the-necessary-setup-info)
+See the document for details: [Reference](https://github.com/sunitsdk/SUnitDemo/wiki/SUnit-SDK-Documentation(Android)#1-get-the-necessary-setup-info)
 
 ### 8 Check if you have add account_type and content_authority under "applicationId" in build.gradle file（in 1.5.1.0 and later versions)
 See the document for details: [Reference](https://github.com/sunitsdk/SUnitDemo/wiki/SUnit-SDK-Documentation(Android)#10-new-in-1510-and-later-versionsnot-adding-will-cause-installation-package-conflicts)
