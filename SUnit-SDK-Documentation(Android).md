@@ -501,6 +501,44 @@ true：logout successful；
 false：logout failed
 
 ## Change Log
+### 2.1.2.1
+
+2020-08-31
+
+BugFix:
+- fix bug
+
+### [Deprecated]~~2.1.1.0~~
+> Use 2.1.2.1
+
+2020-08-11
+
+FEATURE:
+- Add[Video promotion module](https://github.com/sunitsdk/SUnitDemo/wiki/%E6%8E%A8%E5%B9%BF%E6%A8%A1%E5%9D%97), CP invoke the video show interface at the right time by yourself.
+- Add cloud config interface for external supply which can be invoked to fetch cloud value related. Our operators provide the key-value of the cloud config.
+- Optimize code
+
+### 2.0.1.0
+
+2020-07-28
+
+FEATURE:
+- Upgrade version for Payment sdk.
+- Optimize advertising loading model, and improve the efficiency of advertising loading.
+
+CHANGES:
+1.Need attention[NoClassDefFoundError com.ushareit.aggregationsdk.InitializeProvider](https://github.com/sunitsdk/SUnitDemo/wiki/SDK%E5%BC%95%E5%85%A5#11-%E5%A2%9E%E5%8A%A0-multidexkeep-%E9%85%8D%E7%BD%AE)
+
+### 1.8.1.3
+2020-06-19
+
+FEATURE:
+- Upgrade version for Payment sdk.
+- Upgrade to V5.9.0 for Facebook Audience Network
+
+CHANGES:
+1. Use the newest config file  [shareit_sdk.gradle](https://github.com/sunitsdk/SUnitDemo/blob/master_181/app/shareit_sdk.gradle)
+2. Add param of pass or not for gameLevelEnd event
 
 ### 1.6.2.1
 2020-6-4
