@@ -515,7 +515,7 @@ BugFix:
 
 FEATURE:
 - Add [Video promotion module](https://github.com/sunitsdk/SUnitDemo/wiki/Promotion-Module(EN)), CP invoke the video show interface at the right time by yourself.
-- Add cloud config interface for external supply which can be invoked to fetch cloud value related. Our operators provide the key-value of the cloud config.
+- Add cloud config interface for external supply which can be invoked to fetch cloud config values related. Our operators provide the key-value of the cloud config.
 - Optimize code
 
 ### 2.0.1.0
