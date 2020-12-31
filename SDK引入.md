@@ -58,7 +58,7 @@ android:value="SHAREit" />
 <!-- 如果只有一个Activity的应用无需声明此项,如果有多个activity,value为游戏场景所在的主Activity路径 -->
 <meta-data
 android:name="com.sunit.mainActivity"
-android:value="com.unityplayer.UnityActivity" />
+android:value="com.xxx.MainActivity(替换成你们的主 Activity 的完整包名路径)" />
 
 <!-- 如果只有一个进程 的应用无需声明此项, 默认包名进程.如果多个进程的应用, 需要声明支持广告的进程的名称 -->
 <meta-data
