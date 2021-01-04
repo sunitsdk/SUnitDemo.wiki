@@ -47,7 +47,7 @@ apply from: "shareit_sdk.gradle"
 
 ### 4. SDK初始化
 
-以下为初始化配置,###请不要直接复制以下内容，对应的value值需要替换成您应用的值
+以下为初始化配置, **请不要直接复制以下内容，对应的value值需要替换成您应用的值**
 
 ```
 <!-- 广告渠道，默认SAHREit就可以 -->
@@ -60,7 +60,7 @@ android:value="SHAREit" />
 android:name="com.sunit.mainActivity"
 android:value="com.xxx.MainActivity(替换成你们的主 Activity 的完整包名路径)" />
 
-<!-- 如果只有一个进程 的应用无需声明此项, 默认包名进程.如果多个进程的应用, 需要声明支持广告的进程的名称 -->
+<!-- 如果只有一个进程的应用无需声明此项，删除此项即可，会默认使用包名进程。如果多个进程的应用, 需要声明支持广告的进程的名称 -->
 <meta-data
 android:name="com.sunit.adProcess"
 android:value="processName" />
