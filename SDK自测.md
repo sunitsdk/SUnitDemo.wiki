@@ -100,4 +100,4 @@ shareitSDK.loadRewardedAd(unitId);
 详见[[接入准备]]
 
 ## 8 （SDK版本大于等于1.5.1.0）检查build.gradle中applicationId下方是否增加account_type、content_authority
-详见文档[[SDK引入]]第10条
+详见文档[SDK引入第十条](https://github.com/sunitsdk/SUnitDemo/wiki/SDK%E5%BC%95%E5%85%A5#10-%E7%89%88%E6%9C%AC1510%E5%8F%8A%E4%BB%A5%E5%90%8E%E7%89%88%E6%9C%AC%E6%96%B0%E5%A2%9E%E6%9E%81%E4%B8%BA%E9%87%8D%E8%A6%81%E4%B8%8D%E6%B7%BB%E5%8A%A0%E4%BC%9A%E5%AF%BC%E8%87%B4%E6%B8%B8%E6%88%8F%E5%8C%85%E5%AE%89%E8%A3%85%E5%86%B2%E7%AA%81%E9%97%AE%E9%A2%98)
